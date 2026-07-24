@@ -1,0 +1,49 @@
+আরও ছবি স্থায়ীভাবে যোগ করার নিয়ম
+==================================
+
+সহজ সাময়িক উপায়:
+-----------------
+ওয়েবসাইট খুলে "Add more photos" বাটনে ক্লিক করুন। একসঙ্গে অনেক ছবি নির্বাচন করা যাবে।
+তবে পেজ রিফ্রেশ করলে এই ছবিগুলো চলে যাবে।
+
+স্থায়ীভাবে ছবি যোগ করার নিয়ম:
+----------------------------
+১) আপনার নতুন ছবিগুলো Surprise/images ফোল্ডারে কপি করুন।
+   উদাহরণ নাম: photo2.jpg, photo3.jpg, wedding.jpg
+
+২) Surprise/script.js ফাইলটি Notepad / VS Code দিয়ে খুলুন।
+
+৩) একদম উপরের photos তালিকায় নতুন ছবির তথ্য যোগ করুন। উদাহরণ:
+
+const photos = [
+    {
+        src: "images/cover.jpg",
+        kicker: "A moment I treasure",
+        title: "You make ordinary days unforgettable."
+    },
+    {
+        src: "images/photo2.jpg",
+        kicker: "Our favorite day",
+        title: "Every adventure is better with you."
+    },
+    {
+        src: "images/wedding.jpg",
+        kicker: "The beginning of forever",
+        title: "The day my happiest chapter began."
+    }
+];
+
+৪) প্রতিটি ছবির ব্লকের মাঝখানে কমা (,) দিতে ভুলবেন না।
+৫) ফাইল Save করে index.html আবার খুলুন/Refresh করুন।
+
+নাম বা লেখা বদলাতে:
+-------------------
+- index.html ফাইলে Nizum এবং Ishtiyaq লেখা Search করে নিজের মতো বদলাতে পারবেন।
+- script.js ফাইলের romanticMessage পরিবর্তন করলে উপরের টাইপিং মেসেজ বদলাবে।
+- প্রতিটি ছবির title ও kicker নিজের স্মৃতি অনুযায়ী লিখলে ওয়েবসাইট আরও ব্যক্তিগত লাগবে।
+
+গুরুত্বপূর্ণ:
+------------
+- ছবি JPG, JPEG, PNG বা WEBP হতে পারে।
+- মোবাইলে ভালো দেখানোর জন্য portrait ছবি সবচেয়ে সুন্দর লাগবে।
+- খুব বড় ছবি হলে আগে Compress করলে ওয়েবসাইট দ্রুত খুলবে।

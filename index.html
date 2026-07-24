@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#8d1744">
+    <meta name="description" content="A little love-filled surprise for Nizum, from Ishtiyaq.">
+    <title>For My Beautiful Wife, Nizum ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="bgMusic" loop preload="auto">
+        <source src="music/surprise.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="ambient-glow glow-one" aria-hidden="true"></div>
+    <div class="ambient-glow glow-two" aria-hidden="true"></div>
+    <div id="hearts" aria-hidden="true"></div>
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+
+    <section id="giftSection" class="gift-screen">
+        <div class="gift-stars" aria-hidden="true"></div>
+        <div class="gift-card">
+            <p class="eyebrow">A little surprise made with love</p>
+            <button id="giftBox" class="gift-box" aria-label="Open your surprise">
+                <span class="gift-lid"></span>
+                <span class="gift-body"></span>
+                <span class="gift-ribbon-v"></span>
+                <span class="gift-ribbon-h"></span>
+                <span class="gift-bow bow-left"></span>
+                <span class="gift-bow bow-right"></span>
+                <span class="gift-heart">♥</span>
+            </button>
+            <h1>For My Beautiful Wife</h1>
+            <p class="gift-name">Nizum <span>♥</span></p>
+            <p class="gift-hint">There is something my heart wants to tell you.</p>
+            <button id="openGift" class="primary-button">
+                <span>Open Your Surprise</span>
+                <span aria-hidden="true">→</span>
+            </button>
+            <p class="tap-note">Turn your sound on for the full experience ♪</p>
+        </div>
+    </section>
+
+    <main id="surprise" class="hidden">
+        <nav class="topbar" aria-label="Surprise controls">
+            <a class="brand" href="#home" aria-label="Back to top">
+                <span class="brand-heart">♥</span>
+                <span>Nizum & Ishtiyaq</span>
+            </a>
+            <button id="musicToggle" class="icon-button" aria-label="Pause music" title="Play or pause music">
+                <span class="music-bars" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i>
+                </span>
+                <span id="musicLabel">Music on</span>
+            </button>
+        </nav>
+
+        <section id="home" class="hero-section section-shell">
+            <div class="hero-copy reveal">
+                <p class="eyebrow light">To the woman who makes my world beautiful</p>
+                <h1>My heart feels at home<br>whenever I am with <em>you.</em></h1>
+                <p id="typing" class="typing-message" aria-live="polite"></p>
+                <div class="signature-line">
+                    <span></span>
+                    <p>Forever yours, <strong>Ishtiyaq</strong></p>
+                </div>
+            </div>
+
+            <div class="hero-photo-wrap reveal delay-one">
+                <div class="photo-orbit orbit-one" aria-hidden="true">♥</div>
+                <div class="photo-orbit orbit-two" aria-hidden="true">✦</div>
+                <div class="hero-photo-card">
+                    <img src="images/cover.jpg" alt="A favorite memory of Nizum and Ishtiyaq">
+                    <div class="photo-shine"></div>
+                    <div class="photo-note">
+                        <span>My favorite place</span>
+                        <strong>Right beside you ♥</strong>
+                    </div>
+                </div>
+            </div>
+
+            <a class="scroll-cue" href="#memories" aria-label="Scroll to our memories">
+                <span>Our story</span>
+                <i></i>
+            </a>
+        </section>
+
+        <section class="quote-strip reveal">
+            <span class="quote-mark">“</span>
+            <p>In every lifetime, in every version of this world, I would still choose you.</p>
+            <span class="quote-mark closing">”</span>
+        </section>
+
+        <section id="memories" class="memories-section section-shell">
+            <div class="section-heading reveal">
+                <p class="eyebrow">Our beautiful memories</p>
+                <h2>Every picture holds<br>a little piece of <em>us.</em></h2>
+                <p>Use the arrows, thumbnails, or add more photos from your device.</p>
+            </div>
+
+            <div class="memory-stage reveal delay-one">
+                <div class="slider-card">
+                    <div class="slide-counter"><span id="currentSlide">01</span> / <span id="totalSlides">01</span></div>
+                    <img id="slide" src="images/cover.jpg" alt="Our memory">
+                    <div class="slide-gradient"></div>
+                    <div class="slide-caption">
+                        <p id="slideKicker">A moment I treasure</p>
+                        <h3 id="slideTitle">You make ordinary days unforgettable.</h3>
+                    </div>
+                    <button id="prevSlide" class="slider-arrow prev" aria-label="Previous photo">←</button>
+                    <button id="nextSlide" class="slider-arrow next" aria-label="Next photo">→</button>
+                    <button id="expandSlide" class="expand-button" aria-label="View photo full screen">↗</button>
+                    <div class="slide-progress"><span id="slideProgress"></span></div>
+                </div>
+
+                <div class="memory-controls">
+                    <div id="thumbnails" class="thumbnails" aria-label="Photo thumbnails"></div>
+                    <label class="add-photo-button" for="photoUpload">
+                        <span class="plus-icon">+</span>
+                        <span><strong>Add more photos</strong><small>Select several images at once</small></span>
+                    </label>
+                    <input id="photoUpload" type="file" accept="image/*" multiple hidden>
+                    <p id="uploadNote" class="upload-note">Added photos stay in this browser session. See the included guide to add them permanently.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="reasons-section">
+            <div class="section-shell">
+                <div class="section-heading centered reveal">
+                    <p class="eyebrow light">A few of a million reasons</p>
+                    <h2>Why I love <em>you</em></h2>
+                </div>
+
+                <div class="reason-grid">
+                    <article class="reason-card reveal">
+                        <span>01</span>
+                        <div class="reason-icon">☀</div>
+                        <h3>Your smile</h3>
+                        <p>It has a beautiful way of making even my hardest days feel lighter.</p>
+                    </article>
+                    <article class="reason-card reveal delay-one">
+                        <span>02</span>
+                        <div class="reason-icon">♡</div>
+                        <h3>Your heart</h3>
+                        <p>Your kindness, warmth, and care make me fall in love with you again and again.</p>
+                    </article>
+                    <article class="reason-card reveal delay-two">
+                        <span>03</span>
+                        <div class="reason-icon">✦</div>
+                        <h3>Your presence</h3>
+                        <p>With you beside me, every place feels safe and every moment feels complete.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="letter-section section-shell">
+            <div class="letter-envelope reveal">
+                <div class="letter-stamp">N <span>♥</span> I</div>
+                <p class="eyebrow">A letter from my heart</p>
+                <h2>My dearest Nizum,</h2>
+                <div class="letter-copy">
+                    <p>Every moment with you is one of the most beautiful parts of my life. Your smile is my happiness, your love is my strength, and your presence is the peace I never knew I needed.</p>
+                    <p>I thank Allah for bringing you into my life. I pray that He always keeps you happy, healthy, protected, and smiling—and that our love grows deeper through every season of life.</p>
+                    <p>Thank you for standing beside me, understanding me, and filling our days with warmth. I may not always find the perfect words, but my heart will always know one truth:</p>
+                    <blockquote>You are my love, my best friend, and my home.</blockquote>
+                    <p>I promise to cherish you, respect you, support your dreams, and keep choosing you—today, tomorrow, and for all the days Allah gives us.</p>
+                    <p class="bangla-line">তুমি আমার জীবনের সবচেয়ে সুন্দর নিয়ামত। তোমাকে অনেক ভালোবাসি।</p>
+                </div>
+                <div class="letter-signature">
+                    <p>With all my love,</p>
+                    <strong>Ishtiyaq</strong>
+                    <span>Forever & always ♥</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="promise-section section-shell reveal">
+            <div class="promise-card">
+                <div class="promise-rings" aria-hidden="true"><span></span><span></span></div>
+                <p class="eyebrow light">One simple promise</p>
+                <h2>No matter where life takes us,<br><em>I will keep choosing you.</em></h2>
+                <p>In the loud days, the quiet days, the easy days, and the difficult ones—my hand will always reach for yours.</p>
+                <button id="replaySurprise" class="secondary-button">Replay the surprise ♥</button>
+            </div>
+        </section>
+
+        <footer>
+            <p>Made with endless love for <strong>Nizum</strong></p>
+            <span>From Ishtiyaq ♥</span>
+        </footer>
+    </main>
+
+    <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Full screen photo">
+        <button id="closeLightbox" class="lightbox-close" aria-label="Close photo">×</button>
+        <button id="lightboxPrev" class="lightbox-arrow lightbox-prev" aria-label="Previous full screen photo">←</button>
+        <img id="lightboxImage" src="images/cover.jpg" alt="Our memory in full screen">
+        <button id="lightboxNext" class="lightbox-arrow lightbox-next" aria-label="Next full screen photo">→</button>
+        <p id="lightboxCaption"></p>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
