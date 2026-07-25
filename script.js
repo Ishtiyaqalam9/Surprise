@@ -11,6 +11,66 @@ const photos = [
         src: "images/cover.jpg",
         kicker: "A moment I treasure",
         title: "You make ordinary days unforgettable."
+    },
+    {
+        src: "images/01.jpg",
+        kicker: "A moment I treasure",
+        title: "You make ordinary days unforgettable."
+    },
+    {
+        src: "images/02.jpg",
+        kicker: "A moment I treasure",
+        title: "You make ordinary days unforgettable."
+    },
+    {
+        src: "images/03.jpg",
+        kicker: "A moment I treasure",
+        title: "You make ordinary days unforgettable."
+    },
+    {
+        src: "images/04.jpg",
+        kicker: "A moment I treasure",
+        title: "You make ordinary days unforgettable."
+    },
+    {
+        src: "images/05.jpg",
+        kicker: "A moment I treasure",
+        title: "You make ordinary days unforgettable."
+    },
+    {
+        src: "images/06.jpg",
+        kicker: "A moment I treasure",
+        title: "You make ordinary days unforgettable."
+    },
+    {
+        src: "images/07.jpg",
+        kicker: "A moment I treasure",
+        title: "You make ordinary days unforgettable."
+    },
+    {
+        src: "images/08.jpg",
+        kicker: "A moment I treasure",
+        title: "You make ordinary days unforgettable."
+    },
+    {
+        src: "images/09.jpg",
+        kicker: "A moment I treasure",
+        title: "You make ordinary days unforgettable."
+    },
+    {
+        src: "images/10.jpg",
+        kicker: "A moment I treasure",
+        title: "You make ordinary days unforgettable."
+    },
+    {
+        src: "images/11.jpg",
+        kicker: "A moment I treasure",
+        title: "You make ordinary days unforgettable."
+    },
+    {
+        src: "images/12.jpg",
+        kicker: "A moment I treasure",
+        title: "You make ordinary days unforgettable."
     }
 
     // Example:
