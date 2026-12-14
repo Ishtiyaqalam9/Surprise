@@ -1,163 +1,79 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title> I Love You, Nizum ❤️</title>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-
-  <div class="hearts-bg" id="heartsBg"></div>
-
-  <div class="app-container">
-
-    <!-- STEP 1: PIN LOCK -->
-    <div class="step active" id="step1">
-      <p class="subtitle">A Little Love Surprise is Waiting</p>
-      <h1 class="script-title">For You, Nizum ❤️</h1>
-      <p class="hint-text">Enter our secret PIN to unlock (Hint: 1234)</p>
-      <input type="password" id="pinInput" class="pin-input" maxlength="4" placeholder="••••" />
-      <div class="error-msg" id="pinError"></div>
-      <button class="btn" onclick="checkPin()">Unlock</button>
-    </div>
-
-    <!-- STEP 2: GIFT BOX -->
-    <div class="step" id="step2">
-      <h1 class="script-title">This one's just for you ❤️</h1>
-      <div class="gift-wrapper" id="giftBox" onclick="openGift()">
-        <div class="gift-lid"></div>
-        <div class="gift-box"></div>
-      </div>
-      <p id="giftHint" class="hint-text">Tap the gift to open it</p>
-      <div id="loveReveal" class="hidden-box">
-        <p class="subtitle">No Special Occasion Needed</p>
-        <h2 class="script-title sub-script">Just Because I Love You, Nizum ❤️</h2>
-        <button class="btn" onclick="goToStep(3)">Continue →</button>
-      </div>
-    </div>
-
-    <!-- STEP 3: POP BALLOONS -->
-    <div class="step" id="step3">
-      <h2>Pop all 4 hearts</h2>
-      <p class="hint-text">Tap each balloon to see why I love you</p>
-      <div class="balloon-grid">
-        <div class="balloon-slot">
-          <div class="balloon" onclick="popBalloon(this)"></div>
-          <div class="balloon-msg">You make every ordinary day feel magical ✨</div>
-        </div>
-        <div class="balloon-slot">
-          <div class="balloon-msg">Your smile is my favorite place to be 🌸</div>
-          <div class="balloon" onclick="popBalloon(this)"></div>
-        </div>
-        <div class="balloon-slot">
-          <div class="balloon" onclick="popBalloon(this)"></div>
-          <div class="balloon-msg">You are my peace and my favorite person ❤️</div>
-        </div>
-        <div class="balloon-slot">
-          <div class="balloon" onclick="popBalloon(this)"></div>
-          <div class="balloon-msg">Loving you is the easiest thing I ever did 🥰</div>
-        </div>
-      </div>
-      <button class="btn hidden-btn" id="balloonNextBtn" onclick="goToStep(4)">Continue →</button>
-    </div>
-
-    <!-- STEP 4: ROMANTIC HEART / CANDLE -->
-    <div class="step" id="step4">
-      <h1 class="script-title" id="candleTitle">Make a wish with me, Nizum ❤️</h1>
-      <div class="cake-container" onclick="blowCandle()">
-        <div class="candle">
-          <div class="flame" id="candleFlame"></div>
-        </div>
-        <div class="cake-top"></div>
-        <div class="cake-mid"></div>
-        <div class="cake-base"></div>
-      </div>
-      <p id="cakeHint" class="hint-text">Tap the flame to send our wish to the stars</p>
-      <button class="btn hidden-btn" id="cakeNextBtn" onclick="goToStep(5)">Continue →</button>
-    </div>
-
-    <!-- STEP 5: VOICE NOTE -->
-    <div class="step" id="step5">
-      <p class="subtitle">Something straight from my heart</p>
-      <h2 class="script-title sub-script">Because I love you more every day ❤️</h2>
-      <div class="voice-card" id="voiceCard">
-        <strong>A melody just for you ❤️</strong>
-        <p class="voice-desc">I didn't need a special date to remind you how much you mean to me.</p>
-        <div class="waveform">
-          <div class="bar"></div><div class="bar"></div><div class="bar"></div>
-          <div class="bar"></div><div class="bar"></div><div class="bar"></div>
-          <div class="bar"></div><div class="bar"></div><div class="bar"></div>
-          <div class="bar"></div><div class="bar"></div><div class="bar"></div>
-        </div>
-        <button class="play-btn" id="playBtn" onclick="toggleAudio()">▶</button>
-        <!-- নিজের ভয়েস মেসেজ যোগ করতে নিচের লাইনটির কমেন্ট তুলে দিন -->
-        <!-- <audio id="customAudio" src="your-voice.mp3"></audio> -->
-      </div>
-      <button class="btn" onclick="goToStep(6)">Tap to Continue →</button>
-    </div>
-
-    <!-- STEP 6: SWEET MOMENTS SLIDER -->
-    <div class="step" id="step6">
-      <h1 class="script-title">Our Sweet Moments</h1>
-      <div class="polaroid">
-        <img id="slideImg" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80" alt="Memory" />
-        <p id="slideCaption">I Love You Endlessly ❤️<br><span>My Wife, My World</span></p>
-      </div>
-      <div class="slider-controls">
-        <button class="circle-btn" onclick="changeSlide(-1)">‹</button>
-        <button class="circle-btn" onclick="changeSlide(1)">›</button>
-      </div>
-      <button class="btn" onclick="goToStep(7)">Continue →</button>
-    </div>
-
-    <!-- STEP 7: LOVE LETTER -->
-    <div class="step" id="step7">
-      <p class="subtitle">A Love Note From</p>
-      <h1 class="script-title">My Heart</h1>
-      <div class="envelope" id="envelope" onclick="openLetter()">
-        <div class="heart-seal">❤️</div>
-      </div>
-      <p id="envelopeHint" class="hint-text">Tap the envelope to read</p>
-
-      <div class="letter-paper" id="letterPaper">
-        <h3>My Dearest Nizum,</h3>
-        <p>There is no special occasion today—I just wanted to remind you how deeply I love you. ❤️</p>
-        <p>Having you as my wife is the greatest blessing of my life. Your smile brightens my darkest days, and your love makes every ordinary moment feel extraordinary.</p>
-        <p>Thank you for being my partner, my best friend, and my home. No matter how busy life gets, my heart will always choose you, over and over again.</p>
-        <p class="letter-sign">Forever yours, with all my love! ❤️</p>
-      </div>
-      <button class="btn hidden-btn" id="letterNextBtn" onclick="goToStep(8)">Continue →</button>
-    </div>
-
-    <!-- STEP 8: SCRATCH CARD -->
-    <div class="step" id="step8">
-      <h1 class="script-title">One Last Secret...</h1>
-      <p class="hint-text">Scratch the golden card to reveal what's inside</p>
-      <div class="scratch-box">
-        <div class="scratch-secret">
-          <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=400&q=80" alt="Couple" />
-          <strong>You & Me Forever ❤️</strong>
-          <span>I Love You So Much, Nizum!</span>
-        </div>
-        <canvas id="scratchCanvas" width="260" height="260"></canvas>
-      </div>
-      <button class="btn" onclick="goToStep(9)">Finish →</button>
-    </div>
-
-    <!-- STEP 9: FINAL LOVE MESSAGE -->
-    <div class="step" id="step9">
-      <p class="subtitle">Always & Forever</p>
-      <h1 class="script-title final-title">I Love You, Nizum ❤️</h1>
-      <p class="final-text">
-        You don't need a special day to be celebrated. You are cherished, appreciated, and loved more than words can ever say—today and every single day.
-      </p>
-      <button class="btn" onclick="location.reload()">↻ Replay Love Note</button>
-    </div>
-
-  </div>
-
-  <script src="script.js"></script>
-</body>
+<!doctype html>
+<html lang="bn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Nizum ♡</title>
+<link rel="stylesheet" href="style.css">
+<header><span>i <b>♥</b> n</span><button id="sound">♫ &nbsp; গান চালাও</button></header>
+<audio id="song" src="music/surprise.mp3" loop preload="metadata"></audio>
+<main>
+<section class="cover">
+<figure><img src="images/cover.jpg" alt="আমরা দুজন"><figcaption>You & me, always.</figcaption>
+<svg viewBox="0 0 110 110" aria-hidden="true"><path d="M42 99C34 78 -8 14 24 11Q43 8 50 49C68 -20 132 5 81 59L33 104M41 92Q4 44 14 24"/></svg></figure>
+<form>
+<small>A LITTLE SURPRISE</small>
+<h1>For you,<br><em>Nizum</em></h1>
+<p>এক থেকে শুরু, পরপর চারটে সংখ্যা।<br>মিলিয়ে দেখো তো, কী রেখেছি তোমার জন্য?</p>
+<input aria-label="চার সংখ্যার পিন" type="password" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="off" required>
+<div role="alert"></div>
+<button class="primary">খুলে দেখো　→</button>
+</form>
+</section>
+<section hidden>
+<small>JUST BECAUSE</small><h2>আজ কী উপলক্ষ, বলো তো?</h2>
+<button class="gift" aria-label="উপহার খোলো"><i>⋈</i></button>
+<p>উপহারটা ছুঁয়ে দেখো</p>
+<div hidden><p>কোনো উপলক্ষ নেই। আজ হঠাৎ খুব ইচ্ছে হলো<br>তোমাকে একটু অন্যভাবে বলি, ভালোবাসি।</p><button class="primary next">আরও আছে　→</button></div>
+</section>
+<section hidden>
+<small>FOUR LITTLE NOTES</small><h2>তোমাকে কেন ভালোবাসি?</h2>
+<p>চারটে হৃদয়ে চারটে কথা লুকিয়ে রেখেছি।</p>
+<div class="notes">
+<button>তোমার হাসি দেখলে আমারও অজান্তে হাসি পায়।</button>
+<button>তোমার পাশে চুপ করে বসে থাকতেও ভালো লাগে।</button>
+<button>তুমি আছো বলেই সাধারণ দিনগুলোও এত সুন্দর।</button>
+<button>আমার সবচেয়ে ভালো বন্ধুটাই আমার বউ!</button>
+</div><button hidden class="primary next">একটা ইচ্ছে করি?　→</button>
+</section>
+<section hidden>
+<small>MAKE A WISH</small><h2>চোখ বুজে একটা ইচ্ছে করো</h2>
+<button id="wish" aria-label="মোমবাতি নেভাও"><i></i></button>
+<p>এবার শিখাটা ছুঁয়ে মোমবাতি নিভিয়ে দাও।</p>
+<button hidden class="primary next">তোমার জন্য একটা গান　→</button>
+</section>
+<section hidden>
+<small>OUR SOUNDTRACK</small><h2>এই গানটা তোমার জন্য</h2>
+<button id="record" aria-label="গান চালাও বা থামাও"><span>♥</span></button>
+<p id="status"></p><button class="primary next">আমাদের ছবিগুলো দেখি　→</button>
+</section>
+<section hidden>
+<small>OUR LITTLE ALBUM</small>
+<figure class="album"><img id="photo" alt="আমাদের স্মৃতি"><figcaption></figcaption></figure>
+<div class="controls"><button aria-label="আগের ছবি">←</button><output></output><button aria-label="পরের ছবি">→</button></div>
+<button class="primary next">একটা চিঠি আছে　→</button>
+</section>
+<section hidden>
+<small>WITH ALL MY LOVE</small>
+<button class="mail" aria-label="চিঠি খোলো">♥</button><p>খামটা খুলে দেখো</p>
+<article hidden>
+<h2>আমার নিজুম,</h2>
+<p>সারাদিনে মজার কিছু ঘটলে আমার প্রথমেই মনে হয়, বাসায় গিয়ে তোমাকে এটা বলতে হবে। আর দিনটা খারাপ গেলে মনে হয়, কখন তোমার পাশে গিয়ে একটু বসব।</p>
+<p>তোমাকে বিয়ে করে আমার সবচেয়ে প্রিয় মানুষটার সঙ্গেই রোজ গল্প করার সুযোগ পেয়েছি। এই আনন্দটার কথা তোমাকে হয়তো ততবার বলা হয় না।</p>
+<p>অনেক বছর পরেও আমি তোমার হাত ধরে এভাবেই হাঁটতে চাই। তখনও আমার সারাদিনের সব গল্প তোমার জন্য জমিয়ে রাখব।</p>
+<p>ভীষণ ভালোবাসি তোমাকে, বউ।</p><em>তোমার ইশতিয়াক ♡</em>
+</article><button hidden class="primary next">শেষ চমকটা দেখো　→</button>
+</section>
+<section hidden>
+<small>ONE LAST SECRET</small><h2>আঙুল দিয়ে ঘষে দেখো</h2>
+<div class="scratch"><img src="images/cover.jpg" alt="আমরা"><strong>তুমিই আমার ঘর।</strong><canvas width="300" height="320"></canvas></div>
+<button id="reveal">একবারে খুলে দেখো</button><button hidden class="primary next">শেষ পাতায় যাই　→</button>
+</section>
+<section hidden>
+<small>ALWAYS & FOREVER</small><h2 class="end">I love you,<br><em>Nizum ♡</em></h2>
+<p>আজ, কাল, আর আমাদের সব সাধারণ দিনে।<br>বারবার তোমাকেই বেছে নেব।</p>
+<button class="primary" onclick="location.reload()">↻　আবার শুরু করি</button>
+</section>
+</main>
+<footer><button hidden id="back">←　আগের পাতা</button><span>Made with <b>♥</b> by Ishtiyaq</span></footer>
+<script src="script.js"></script>
 </html>
